@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: #070709;
+    --foreground: #F4F1EA;
+    --card: #0F0F13;
+    --card-foreground: #F4F1EA;
+    --popover: #0F0F13;
+    --popover-foreground: #F4F1EA;
+    --primary: #D4AF37;
+    --primary-foreground: #070709;
+    --secondary: #1C1B20;
+    --secondary-foreground: #E5D3B3;
+    --muted: #18181F;
+    --muted-foreground: #A1A1AA;
+    --accent: #C5A059;
+    --accent-foreground: #070709;
+    --border: #272730;
+    --gold: #D4AF37;
+    --gold-light: #F2E3C6;
+    --gold-dark: #8C6D23;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #070709;
+  color: #F4F1EA;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #070709;
+  color: #F4F1EA;
+  overflow-x: hidden;
+  font-family: var(--font-sans), sans-serif;
+  selection-background-color: #D4AF37;
+  selection-color: #070709;
+}
+
+/* Luxury Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.6);
+}
+
+/* Custom Glass & Metallic Effects */
+.glass-panel {
+  background: rgba(15, 15, 19, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.glass-card {
+  background: rgba(18, 18, 24, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  background: rgba(24, 24, 32, 0.75);
+  border-color: rgba(212, 175, 55, 0.35);
+  box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.15);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF6DF 0%, #D4AF37 50%, #A37F22 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border-glow {
+  box-shadow: 0 0 25px -5px rgba(212, 175, 55, 0.25);
+}
+
+/* Keyframes for subtle noise / mist */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+/* Hide default cursor on desktop when custom cursor is enabled */
+@media (pointer: fine) {
+  body.custom-cursor-active {
+    cursor: none;
+  }
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none;
+  }
+}
